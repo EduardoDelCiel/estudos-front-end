@@ -1,8 +1,17 @@
+html {
+  scroll-behavior: smooth; /* rolagem suave ao clicar nos links do menu */
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  padding-top: 120px;
   background-color: #00000025;
+}
+
+/* evita que o cabeçalho fixo cubra o título da seção ao clicar no menu */
+section[id],
+footer[id] {
+  scroll-margin-top: 100px;
 }
 
 .cabecalho {
@@ -12,8 +21,9 @@ body {
   flex-wrap: wrap;
   background-color: red;
   color: white;
+  gap: 10px;
   padding: 20px;
-  position: fixed;
+  position: sticky; /* fica preso no topo sem cobrir o conteúdo, mesmo quando o menu quebra de linha */
   width: 100%;
   top: 0;
   z-index: 1000; /*define quem ira ficar na frente de quem */
@@ -26,8 +36,17 @@ body {
 }
 
 .cabecalho h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 1.5rem;
   margin: 0;
+}
+
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
 }
 
 .menu {
@@ -35,6 +54,7 @@ body {
   padding: 0;
   margin: 0;
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
@@ -139,7 +159,68 @@ body {
     transition-delay: 0.3s;
 }
 
+/* ---------- Serviços ---------- */
+.servicos {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+}
 
+.lista_servicos {
+    display: flex;
+    flex-wrap: wrap; /* os cards descem para a linha de baixo quando falta espaço */
+    justify-content: center;
+    gap: 20px;
+}
 
+.card_servico {
+    flex: 1 1 250px; /* cresce, encolhe e tem base de 250px */
+    max-width: 350px;
+    background-color: #f8f8f8;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+}
 
+.card_servico h3 {
+    color: #8B0000;
+    margin-top: 0;
+}
 
+.card_servico:hover {
+    transform: translateY(-8px) rotate(-1deg); /* sobe e gira levemente */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    background-color: red;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+.rodape h2 {
+    margin-top: 0;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+    .conteudo_principal {
+        flex-direction: column; /* texto em cima e imagem embaixo no celular */
+    }
+
+    .imagem_1 {
+        max-width: 100%;
+    }
+
+    .introducao_vinheria {
+        padding: 24px;
+        width: auto;
+        margin: 20px 16px;
+    }
+}
