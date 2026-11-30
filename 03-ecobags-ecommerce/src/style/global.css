@@ -69,8 +69,14 @@ h5,
   transition: width 0.3s ease;
 }
 
-.navbar-nav .nav-link:hover::after {
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
   width: 100%;
+}
+
+/* o item do carrinho não é um link, então não ganha o sublinhado animado */
+.navbar-nav span.nav-link::after {
+  display: none;
 }
 
 footer {

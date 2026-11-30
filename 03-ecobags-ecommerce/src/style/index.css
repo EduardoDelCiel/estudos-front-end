@@ -1,89 +1,19 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-}
-
-nav {
-  width: 100%;
-  background: #222;
-  padding: 15px;
-  color: white;
-  text-align: center;
-  font-size: 1.2rem;
-}
-
-.carousel {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
-
-.slides {
-  display: flex;
-  width: 400%;
-  transition: transform 0.6s ease-in-out;
-}
-
-.slides img {
-  width: 50%;
-  height: 30vh;
-  object-fit: cover;
-}
-
-input[type="radio"] {
-  display: none;
-}
-
-#slide1:checked ~ .slides {
-  transform: translateX(0);
-}
-#slide2:checked ~ .slides {
-  transform: translateX(-100%);
-}
-#slide3:checked ~ .slides {
-  transform: translateX(-200%);
-}
-#slide4:checked ~ .slides {
-  transform: translateX(-300%);
-}
-
-.navigation {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 12px;
-}
-
-.bar {
-  width: 15px;
-  height: 10px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.bar:hover {
-  background: white;
-}
-
-#slide1:checked ~ .navigation label[for="slide1"],
-#slide2:checked ~ .navigation label[for="slide2"],
-#slide3:checked ~ .navigation label[for="slide3"],
-#slide4:checked ~ .navigation label[for="slide4"] {
-  background: white;
-}
-
+/* ---------- Carrossel ---------- */
 .carousel-item img {
-  height: 50vh;
+  height: 60vh;
+  min-height: 280px;
+  max-height: 560px;
   object-fit: cover;
+}
+
+/* O banner tem texto desenhado na imagem: mostramos ela inteira (sem cortar),
+   com um fundo da mesma cor da imagem nas laterais */
+.carousel-banner {
+  background-color: #dec9ae;
+}
+
+.carousel-banner img {
+  object-fit: contain;
 }
 
 .carousel-caption {
@@ -101,14 +31,43 @@ input[type="radio"] {
   font-size: 1.2rem;
 }
 
+@media (max-width: 576px) {
+  /* no celular o carrossel fica com a proporção do banner (3:2) */
+  .carousel-item img {
+    height: 260px;
+    min-height: 0;
+  }
+
+  .carousel-caption {
+    padding: 10px;
+    bottom: 2.5rem;
+  }
+
+  .carousel-caption h5 {
+    font-size: 1.3rem;
+  }
+
+  .carousel-caption p {
+    display: none;
+  }
+}
+
+/* ---------- Produtos em destaque ---------- */
 .produto-card {
   border-radius: 15px;
+  overflow: hidden;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .produto-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* todas as fotos com a mesma altura, para os cards ficarem alinhados */
+.produto-card .card-img-top {
+  height: 280px;
+  object-fit: cover;
 }
 
 .preco {
@@ -126,5 +85,6 @@ input[type="radio"] {
 
 .btn-comprar:hover {
   background-color: #e65c00;
+  color: white;
   transform: scale(1.05);
 }

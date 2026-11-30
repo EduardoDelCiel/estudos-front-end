@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EcoBags - Categorias</title>
+    <title>EcoBags - Produtos</title>
     <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
     <link
@@ -33,14 +33,14 @@
           data-bs-target="#navbarNav"
           aria-controls="navbarNav"
           aria-expanded="false"
-          aria-label="Toggle navigation"
+          aria-label="Abrir menu"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="../pages/produtos.html"
+              <a class="nav-link active" aria-current="page" href="../pages/produtos.html"
                 >Produtos</a
               >
             </li>
@@ -51,10 +51,10 @@
               <a class="nav-link" href="../pages/contato.html">Contato</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">
+              <span class="nav-link" title="Itens no carrinho">
                 <i class="fas fa-shopping-cart"></i>
-                <span class="badge bg-success">3</span>
-              </a>
+                <span class="badge bg-success cart-count">0</span>
+              </span>
             </li>
           </ul>
         </div>
@@ -65,7 +65,7 @@
       <div class="container">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="#">Início</a></li>
+            <li class="breadcrumb-item"><a href="../../index.html">Início</a></li>
             <li class="breadcrumb-item active">Produtos</li>
           </ol>
         </nav>
@@ -80,22 +80,24 @@
               <h4 class="filter-title">Filtros</h4>
 
               <div class="filter-group">
-                <h5 class="filter-subtitle">Preço</h5>
+                <h5 class="filter-subtitle">Preço máximo</h5>
                 <div class="price-range">
                   <input
                     type="range"
                     class="form-range"
-                    min="0"
-                    max="500"
-                    step="10"
+                    min="20"
+                    max="60"
+                    step="5"
+                    value="60"
                     id="priceRange"
+                    aria-label="Preço máximo"
                   />
                   <div class="d-flex justify-content-between">
-                    <span>R$ 0</span>
-                    <span>R$ 500</span>
+                    <span>R$ 20</span>
+                    <span>R$ 60</span>
                   </div>
                   <div class="selected-price mt-2">
-                    Valor selecionado: <span id="priceValue">R$ 250</span>
+                    Valor selecionado: <span id="priceValue">até R$ 60,00</span>
                   </div>
                 </div>
               </div>
@@ -104,42 +106,39 @@
                 <h5 class="filter-subtitle">Tipo de Produto</h5>
                 <div class="form-check">
                   <input
-                    class="form-check-input"
+                    class="form-check-input filtro-tipo"
                     type="checkbox"
                     id="filter1"
-                    checked
+                    value="ecobag"
                   />
                   <label class="form-check-label" for="filter1">Eco Bags</label>
                 </div>
                 <div class="form-check">
                   <input
-                    class="form-check-input"
+                    class="form-check-input filtro-tipo"
                     type="checkbox"
                     id="filter2"
+                    value="algodao"
                   />
-                  <label class="form-check-label" for="filter2"
-                    >Bags de Algodão</label
-                  >
+                  <label class="form-check-label" for="filter2">Bags de Algodão</label>
                 </div>
                 <div class="form-check">
                   <input
-                    class="form-check-input"
+                    class="form-check-input filtro-tipo"
                     type="checkbox"
                     id="filter3"
+                    value="reciclada"
                   />
-                  <label class="form-check-label" for="filter3"
-                    >Bags Recicladas</label
-                  >
+                  <label class="form-check-label" for="filter3">Bags Recicladas</label>
                 </div>
                 <div class="form-check">
                   <input
-                    class="form-check-input"
+                    class="form-check-input filtro-tipo"
                     type="checkbox"
                     id="filter4"
+                    value="personalizada"
                   />
-                  <label class="form-check-label" for="filter4"
-                    >Bags Personalizadas</label
-                  >
+                  <label class="form-check-label" for="filter4">Bags Personalizadas</label>
                 </div>
               </div>
 
@@ -147,46 +146,66 @@
                 <h5 class="filter-subtitle">Marca</h5>
                 <div class="form-check">
                   <input
-                    class="form-check-input"
+                    class="form-check-input filtro-marca"
                     type="checkbox"
                     id="brand1"
-                    checked
+                    value="ecobags"
                   />
                   <label class="form-check-label" for="brand1">EcoBags</label>
                 </div>
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="brand2" />
+                  <input
+                    class="form-check-input filtro-marca"
+                    type="checkbox"
+                    id="brand2"
+                    value="natureza"
+                  />
                   <label class="form-check-label" for="brand2">Natureza</label>
                 </div>
                 <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="brand3" />
+                  <input
+                    class="form-check-input filtro-marca"
+                    type="checkbox"
+                    id="brand3"
+                    value="ecolife"
+                  />
                   <label class="form-check-label" for="brand3">EcoLife</label>
                 </div>
               </div>
 
-              <button class="btn btn-apply-filters mt-3">
+              <button class="btn btn-apply-filters mt-3" id="aplicarFiltros">
                 Aplicar Filtros
               </button>
-              <button class="btn btn-clear-filters mt-2">Limpar Filtros</button>
+              <button class="btn btn-clear-filters mt-2" id="limparFiltros">
+                Limpar Filtros
+              </button>
             </div>
           </div>
 
           <div class="col-lg-9">
             <div class="d-flex justify-content-between align-items-center mb-4">
-              <h2 class="section-title">Nossos Produtos</h2>
+              <div>
+                <h2 class="section-title">Nossos Produtos</h2>
+                <small class="text-muted" id="contadorProdutos">6 produtos encontrados</small>
+              </div>
               <div class="sort-select">
-                <select class="form-select">
-                  <option selected>Ordenar por: Recomendados</option>
-                  <option>Preço: Menor para Maior</option>
-                  <option>Preço: Maior para Menor</option>
-                  <option>Mais Recentes</option>
-                  <option>Melhor Avaliados</option>
+                <select class="form-select" id="ordenacao" aria-label="Ordenar produtos">
+                  <option value="recomendados" selected>Ordenar por: Recomendados</option>
+                  <option value="menor-preco">Preço: Menor para Maior</option>
+                  <option value="maior-preco">Preço: Maior para Menor</option>
+                  <option value="nome">Nome: A a Z</option>
                 </select>
               </div>
             </div>
 
-            <div class="row">
-              <div class="col-md-6 col-lg-4 mb-4">
+            <div class="row" id="listaProdutos">
+              <div
+                class="col-md-6 col-lg-4 mb-4"
+                data-nome="Eco Bag Clássica"
+                data-preco="29.90"
+                data-tipo="ecobag"
+                data-marca="ecobags"
+              >
                 <div class="product-card">
                   <div class="product-image">
                     <img
@@ -195,7 +214,7 @@
                       class="img-fluid"
                     />
                     <div class="product-overlay">
-                      <button class="btn btn-view">Visualizar</button>
+                      <a href="sobre.html" class="btn btn-view">Visualizar</a>
                     </div>
                   </div>
                   <div class="product-info">
@@ -212,7 +231,13 @@
                 </div>
               </div>
 
-              <div class="col-md-6 col-lg-4 mb-4">
+              <div
+                class="col-md-6 col-lg-4 mb-4"
+                data-nome="Eco Bag Natural"
+                data-preco="34.90"
+                data-tipo="algodao"
+                data-marca="natureza"
+              >
                 <div class="product-card">
                   <div class="product-image">
                     <img
@@ -221,7 +246,7 @@
                       class="img-fluid"
                     />
                     <div class="product-overlay">
-                      <button class="btn btn-view">Visualizar</button>
+                      <a href="sobre.html" class="btn btn-view">Visualizar</a>
                     </div>
                   </div>
                   <div class="product-info">
@@ -236,7 +261,13 @@
                 </div>
               </div>
 
-              <div class="col-md-6 col-lg-4 mb-4">
+              <div
+                class="col-md-6 col-lg-4 mb-4"
+                data-nome="Eco Bag Premium"
+                data-preco="49.90"
+                data-tipo="personalizada"
+                data-marca="ecobags"
+              >
                 <div class="product-card">
                   <div class="product-image">
                     <img
@@ -245,7 +276,7 @@
                       class="img-fluid"
                     />
                     <div class="product-overlay">
-                      <button class="btn btn-view">Visualizar</button>
+                      <a href="sobre.html" class="btn btn-view">Visualizar</a>
                     </div>
                   </div>
                   <div class="product-info">
@@ -262,7 +293,13 @@
                 </div>
               </div>
 
-              <div class="col-md-6 col-lg-4 mb-4">
+              <div
+                class="col-md-6 col-lg-4 mb-4"
+                data-nome="Mini Eco Bag"
+                data-preco="24.90"
+                data-tipo="ecobag"
+                data-marca="ecolife"
+              >
                 <div class="product-card">
                   <div class="product-image">
                     <img
@@ -271,12 +308,12 @@
                       class="img-fluid"
                     />
                     <div class="product-overlay">
-                      <button class="btn btn-view">Visualizar</button>
+                      <a href="sobre.html" class="btn btn-view">Visualizar</a>
                     </div>
                   </div>
                   <div class="product-info">
                     <h5 class="product-title">Mini Eco Bag</h5>
-                    <p class="product-desc">Perfecta para o dia a dia</p>
+                    <p class="product-desc">Perfeita para o dia a dia</p>
                     <div class="product-price">R$ 24,90</div>
                     <button class="btn btn-add-cart">
                       <i class="fas fa-shopping-cart me-2"></i>Adicionar ao
@@ -286,7 +323,13 @@
                 </div>
               </div>
 
-              <div class="col-md-6 col-lg-4 mb-4">
+              <div
+                class="col-md-6 col-lg-4 mb-4"
+                data-nome="Eco Bag Sport"
+                data-preco="39.90"
+                data-tipo="reciclada"
+                data-marca="ecolife"
+              >
                 <div class="product-card">
                   <div class="product-image">
                     <img
@@ -295,7 +338,7 @@
                       class="img-fluid"
                     />
                     <div class="product-overlay">
-                      <button class="btn btn-view">Visualizar</button>
+                      <a href="sobre.html" class="btn btn-view">Visualizar</a>
                     </div>
                   </div>
                   <div class="product-info">
@@ -312,7 +355,13 @@
                 </div>
               </div>
 
-              <div class="col-md-6 col-lg-4 mb-4">
+              <div
+                class="col-md-6 col-lg-4 mb-4"
+                data-nome="Eco Bag Elegance"
+                data-preco="54.90"
+                data-tipo="personalizada"
+                data-marca="natureza"
+              >
                 <div class="product-card">
                   <div class="product-image">
                     <img
@@ -321,7 +370,7 @@
                       class="img-fluid"
                     />
                     <div class="product-overlay">
-                      <button class="btn btn-view">Visualizar</button>
+                      <a href="sobre.html" class="btn btn-view">Visualizar</a>
                     </div>
                   </div>
                   <div class="product-info">
@@ -337,18 +386,20 @@
               </div>
             </div>
 
-            <nav aria-label="Page navigation" class="mt-5">
+            <p class="text-center text-muted py-5 d-none" id="semResultados">
+              Nenhum produto encontrado com esses filtros.
+            </p>
+
+            <nav aria-label="Paginação" class="mt-5">
               <ul class="pagination justify-content-center">
                 <li class="page-item disabled">
-                  <a class="page-link" href="#">Anterior</a>
+                  <span class="page-link">Anterior</span>
                 </li>
-                <li class="page-item active">
-                  <a class="page-link" href="#">1</a>
+                <li class="page-item active" aria-current="page">
+                  <span class="page-link">1</span>
                 </li>
-                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
-                <li class="page-item">
-                  <a class="page-link" href="#">Próxima</a>
+                <li class="page-item disabled">
+                  <span class="page-link">Próxima</span>
                 </li>
               </ul>
             </nav>
@@ -372,21 +423,23 @@
             <h3>Links Rápidos</h3>
             <ul class="list-unstyled">
               <li>
-                <a href="#"><i class="fas fa-arrow-right me-2"></i>Sobre nós</a>
+                <a href="sobre.html"
+                  ><i class="fas fa-arrow-right me-2"></i>Sobre nós</a
+                >
               </li>
               <li>
-                <a href="#"
+                <a href="produtos.html"
                   ><i class="fas fa-arrow-right me-2"></i>Nossos produtos</a
                 >
               </li>
               <li>
-                <a href="#"
+                <a href="sobre.html#sustentabilidade"
                   ><i class="fas fa-arrow-right me-2"></i>Política de
                   sustentabilidade</a
                 >
               </li>
               <li>
-                <a href="#"
+                <a href="contato.html"
                   ><i class="fas fa-arrow-right me-2"></i>Perguntas
                   frequentes</a
                 >
@@ -403,10 +456,10 @@
             <p><i class="fas fa-envelope me-2"></i> contato@ecobags.com</p>
 
             <div class="social-icons">
-              <a href="#"><i class="fab fa-facebook-f"></i></a>
-              <a href="#"><i class="fab fa-instagram"></i></a>
-              <a href="#"><i class="fab fa-twitter"></i></a>
-              <a href="#"><i class="fab fa-pinterest-p"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
             </div>
           </div>
         </div>
@@ -417,16 +470,93 @@
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/carrinho.js"></script>
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
+        const lista = document.getElementById("listaProdutos");
+        const produtos = Array.from(lista.querySelectorAll("[data-preco]"));
         const priceRange = document.getElementById("priceRange");
         const priceValue = document.getElementById("priceValue");
+        const ordenacao = document.getElementById("ordenacao");
+        const contador = document.getElementById("contadorProdutos");
+        const semResultados = document.getElementById("semResultados");
+        const filtrosTipo = document.querySelectorAll(".filtro-tipo");
+        const filtrosMarca = document.querySelectorAll(".filtro-marca");
 
-        priceRange.addEventListener("input", function () {
-          priceValue.textContent = `R$ ${this.value}`;
+        // guarda a ordem original para a opção "Recomendados"
+        produtos.forEach(function (produto, indice) {
+          produto.dataset.ordem = indice;
         });
+
+        function valoresMarcados(checkboxes) {
+          return Array.from(checkboxes)
+            .filter(function (c) { return c.checked; })
+            .map(function (c) { return c.value; });
+        }
+
+        function formatarPreco(valor) {
+          return "R$ " + Number(valor).toFixed(2).replace(".", ",");
+        }
+
+        function aplicarFiltros() {
+          const precoMaximo = Number(priceRange.value);
+          const tipos = valoresMarcados(filtrosTipo);
+          const marcas = valoresMarcados(filtrosMarca);
+          priceValue.textContent = "até " + formatarPreco(precoMaximo);
+
+          let visiveis = 0;
+          produtos.forEach(function (produto) {
+            // sem nenhum checkbox marcado, aquele filtro não restringe nada
+            const passa =
+              Number(produto.dataset.preco) <= precoMaximo &&
+              (tipos.length === 0 || tipos.includes(produto.dataset.tipo)) &&
+              (marcas.length === 0 || marcas.includes(produto.dataset.marca));
+            produto.classList.toggle("d-none", !passa);
+            if (passa) visiveis++;
+          });
+
+          contador.textContent =
+            visiveis === 1 ? "1 produto encontrado" : visiveis + " produtos encontrados";
+          semResultados.classList.toggle("d-none", visiveis > 0);
+        }
+
+        function ordenarProdutos() {
+          const criterio = ordenacao.value;
+          produtos
+            .slice()
+            .sort(function (a, b) {
+              if (criterio === "menor-preco") return a.dataset.preco - b.dataset.preco;
+              if (criterio === "maior-preco") return b.dataset.preco - a.dataset.preco;
+              if (criterio === "nome") return a.dataset.nome.localeCompare(b.dataset.nome, "pt-BR");
+              return a.dataset.ordem - b.dataset.ordem;
+            })
+            .forEach(function (produto) {
+              lista.appendChild(produto); // appendChild move o elemento para o final
+            });
+        }
+
+        priceRange.addEventListener("input", aplicarFiltros);
+        filtrosTipo.forEach(function (c) { c.addEventListener("change", aplicarFiltros); });
+        filtrosMarca.forEach(function (c) { c.addEventListener("change", aplicarFiltros); });
+        ordenacao.addEventListener("change", ordenarProdutos);
+
+        document.getElementById("aplicarFiltros").addEventListener("click", function () {
+          aplicarFiltros();
+          lista.scrollIntoView({ behavior: "smooth" });
+        });
+
+        document.getElementById("limparFiltros").addEventListener("click", function () {
+          filtrosTipo.forEach(function (c) { c.checked = false; });
+          filtrosMarca.forEach(function (c) { c.checked = false; });
+          priceRange.value = priceRange.max;
+          ordenacao.value = "recomendados";
+          ordenarProdutos();
+          aplicarFiltros();
+        });
+
+        aplicarFiltros();
       });
     </script>
   </body>
