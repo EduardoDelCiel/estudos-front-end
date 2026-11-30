@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 03 - Formulário e Imagens</title>
+    <style>
+        body {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Aula 03 - HTML Básico</h1>
+        <nav>
+            <ul>
+                <li><a href="pages/aula03-ex1-formularios-multimidia.html">Exemplo 1: Formulários e multimídia</a></li>
+                <li><a href="pages/aula03-ex2-html-semantico.html">Exemplo 2: HTML semântico</a></li>
+                <li><a href="meu/licao-da-aula.html">Minha lição da aula</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <form>
+            <fieldset>
+                <legend>Insira suas informações pessoais</legend>
+
+                <h2>Gênero:</h2>
+                <label><input type="radio" name="genero" value="Masculino"> Masculino</label><br>
+                <label><input type="radio" name="genero" value="Feminino"> Feminino</label><br>
+                <label><input type="radio" name="genero" value="Outro"> Outro</label><br>
+
+                <h2>Meio de locomoção</h2>
+                <label><input type="checkbox" name="transporte" value="Bike"> Bike</label><br>
+                <label><input type="checkbox" name="transporte" value="Moto"> Moto</label><br>
+                <label><input type="checkbox" name="transporte" value="Carro"> Carro</label><br>
+                <label><input type="checkbox" name="transporte" value="Onibus"> Ônibus</label><br>
+
+                <h2><label for="tamanho">Tamanho</label></h2>
+                <select id="tamanho" name="tamanho">
+                    <option value="G">Grande</option>
+                    <option value="M">Médio</option>
+                    <option value="P">Pequeno</option>
+                </select>
+
+                <h2>Informações pessoais</h2>
+                <label for="nome_sobrenome">Nome e Sobrenome:</label><br>
+                <input type="text" id="nome_sobrenome" name="nome_sobrenome" placeholder="Digite aqui seu Nome e Sobrenome">
+                <br>
+                <br>
+                <label for="opiniao">Deixe uma mensagem:</label><br>
+                <textarea id="opiniao" name="opiniao" placeholder="Escreva sua mensagem"></textarea>
+                <br>
+                <button type="submit">Enviar</button>
+                <button type="reset">Limpar</button>
+            </fieldset>
+        </form>
+
+        <h2>Imagens</h2>
+        <img src="img/cachorro_caramelo.jpg" alt="Cachorro caramelo" width="200">
+        <img src="img/doguinho.gif" alt="GIF de um cachorrinho" width="200">
+
+        <h2>Imagem com link</h2>
+        <a href="https://www.fiap.com.br/" target="_blank" rel="noopener noreferrer">
+            <img src="img/logo_fiap.png" alt="Logo da FIAP">
+        </a>
+    </main>
+</body>
+</html>
