@@ -2,7 +2,7 @@
 
 Este repositório reúne os projetos e exercícios de **Front-End** que fiz na **FIAP** em 2025, organizados na ordem em que aprendi: do primeiro formulário em HTML até um e-commerce com Bootstrap e JavaScript.
 
-Os projetos vieram de três repositórios separados, foram copiados para cá **com o histórico de commits original**, revisados, e os bugs encontrados foram corrigidos. Cada pasta tem um README com o que aprendi e o que foi corrigido.
+Todos os projetos foram revisados e os bugs encontrados foram corrigidos, mantendo o histórico de commits de cada um. Cada pasta tem um README com o que aprendi e o que foi corrigido.
 
 ## 🗂️ Projetos
 
@@ -68,12 +68,6 @@ Não precisa instalar nada: são sites estáticos.
 2. Abra o `index.html` da raiz no navegador (ou use a extensão **Live Server** do VS Code).
 
 > O projeto 03 usa Bootstrap, Font Awesome e Google Fonts por CDN, então precisa de internet.
-
-## 🔗 Repositórios originais
-
-- [EduardoDelCiel/Aula03](https://github.com/EduardoDelCiel/Aula03)
-- [EduardoDelCiel/checkpoint03-flexbox](https://github.com/EduardoDelCiel/checkpoint03-flexbox)
-- [EduardoDelCiel/Front](https://github.com/EduardoDelCiel/Front)
 
 ## 👤 Autor
 

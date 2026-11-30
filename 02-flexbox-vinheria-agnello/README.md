@@ -2,8 +2,6 @@
 
 Check-Point 03 de Front-End (FIAP, maio de 2025), feito individualmente. Página de uma vinheria fictícia, a **Vinheria Agnello**, para praticar **layout com Flexbox**, **pseudo-classes** e **transformações CSS**.
 
-> Projeto original: [EduardoDelCiel/checkpoint03-flexbox](https://github.com/EduardoDelCiel/checkpoint03-flexbox)
-
 ## 📂 Estrutura
 
 ```

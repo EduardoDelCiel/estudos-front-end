@@ -2,8 +2,6 @@
 
 Primeiros exercícios de HTML da faculdade (FIAP, março de 2025): formulários, imagens, links, `iframe` e HTML semântico.
 
-> Projeto original: [EduardoDelCiel/Aula03](https://github.com/EduardoDelCiel/Aula03)
-
 ## 📂 Estrutura
 
 ```

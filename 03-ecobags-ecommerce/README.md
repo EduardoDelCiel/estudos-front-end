@@ -2,8 +2,6 @@
 
 Site de uma loja fictícia de **eco bags e acessórios sustentáveis**, feito **em dupla** na disciplina de Front-End (FIAP, setembro de 2025) com **HTML, CSS, Bootstrap 5 e JavaScript**.
 
-> Projeto original: [EduardoDelCiel/Front](https://github.com/EduardoDelCiel/Front)
-
 ## 👥 Desenvolvido em dupla
 
 | Desenvolvedor | GitHub | O que fez |
